@@ -30,6 +30,12 @@ public class GetValue {
 	@JsonProperty("Value")
 	private String value;
 
+	@JsonProperty("CreateIndex")
+	private Long createIndex;
+
+	@JsonProperty("ModifyIndex")
+	private Long modifyIndex;
+
 	public String getKey() {
 		return key;
 	}
@@ -44,6 +50,30 @@ public class GetValue {
 
 	public void setValue(String value) {
 		this.value = value;
+	}
+
+	/**
+	 * Returns the Consul index at which the key was created.
+	 * @return the create index, or {@code null} if Consul did not return one
+	 */
+	public Long getCreateIndex() {
+		return this.createIndex;
+	}
+
+	public void setCreateIndex(Long createIndex) {
+		this.createIndex = createIndex;
+	}
+
+	/**
+	 * Returns the Consul index at which the key was last modified.
+	 * @return the modify index, or {@code null} if Consul did not return one
+	 */
+	public Long getModifyIndex() {
+		return this.modifyIndex;
+	}
+
+	public void setModifyIndex(Long modifyIndex) {
+		this.modifyIndex = modifyIndex;
 	}
 
 	public String getDecodedValue(Charset charset) {
